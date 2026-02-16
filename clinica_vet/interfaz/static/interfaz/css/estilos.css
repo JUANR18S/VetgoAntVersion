@@ -1,0 +1,195 @@
+/* 🎨 Estilo general del sitio */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fefefe;
+    text-align: center;
+    padding-bottom: 60px; /* Espacio para el footer fijo */
+}
+
+/* 🔝 Header general (por si se llega a usar en el futuro) */
+header {
+    background-color: #2d6a4f;
+    color: white;
+    padding: 20px 0;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 🐾 Logo de la clínica */
+.logo-container {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.logo {
+    width: 200px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 📑 Navegación principal superior */
+nav {
+    margin-top: 10px;
+}
+
+.navbar .menu {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 0;
+}
+
+.menu li a {
+    color: #2d6a4f;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.menu li a:hover {
+    color: #40916c;
+    text-decoration: underline;
+}
+
+/* 🧾 Contenido principal */
+main {
+    padding: 20px;
+}
+
+/* 👣 Footer fijo */
+footer {
+    background-color: #2d6a4f;
+    color: white;
+    padding: 10px 0;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+    font-size: 0.9rem;
+}
+
+/* 📋 Tarjeta de formulario (registro de mascota/propietario) */
+.form-container {
+    max-width: 420px;
+    margin: 40px auto;
+    padding: 20px;
+    border: 2px solid #2d6a4f;
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+.form-container h2 {
+    text-align: center;
+    color: #2d6a4f;
+    margin-bottom: 20px;
+}
+
+/* ✏️ Campos de los formularios */
+form input,
+form select,
+form textarea {
+    width: 95%;
+    padding: 10px;
+    margin: 6px 0 14px 0;
+    border: 1px solid #ccc;
+    border-radius: 0px; /* Bordes rectos */
+    font-size: 1rem;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ✅ Botón de guardar */
+.btn-guardar {
+    background-color: #2d6a4f;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+
+.btn-guardar:hover {
+    background-color: #40916c;
+}
+
+/* 📊 Tabla de listados (propietarios/mascotas) */
+.tabla-container {
+    max-width: 900px;
+    margin: 30px auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.tabla-estilo {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.tabla-estilo th, .tabla-estilo td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+.tabla-estilo th {
+    background-color: #2d6a4f;
+    color: white;
+}
+
+.tabla-estilo tr:nth-child(even) {
+    background-color: #f8f8f8;
+}
+
+/* 🖋️ Botón editar con ícono */
+.btn-editar {
+    background-color: #007bff;
+    color: white;
+    padding: 6px 10px;
+    margin-right: 4px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-editar:hover {
+    background-color: #0056b3;
+}
+
+/* 🗑️ Botón eliminar con ícono */
+.btn-eliminar {
+    background-color: #dc3545;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-eliminar:hover {
+    background-color: #c82333;
+}
+
+.navbar {
+    position: relative;
+    background: #fff;
+    border-bottom: 1px solid #ddd; /* Línea sutil */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Relieve suave */
+}

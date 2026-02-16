@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Listado de Propietarios{% endblock %}
+{% block content %}
+
+<h2>Propietarios registrados</h2>
+
+<div class="tabla-container">
+  <!-- Navegación superior -->
+  <a href="{% url 'interfaz:propietario_create' %}">Registrar nuevo propietario</a>
+
+  <!-- Tabla de propietarios -->
+  {% if propietarios %}
+    <table class="tabla-estilo">
+      <thead>
+        <tr>
+          <th>Documento</th>
+          <th>Nombre</th>
+          <th>Teléfono</th>
+          <th>Email</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for propietario in propietarios %}
+          <tr>
+            <td>{{ propietario.documento }}</td>
+            <td>{{ propietario.nombre }}</td>
+            <td>{{ propietario.telefono }}</td>
+            <td>{{ propietario.email }}</td>
+            <td>
+              <a href="{% url 'interfaz:propietario_editar' propietario.id %}" class="btn-editar">✏️</a>
+              <form action="{% url 'interfaz:propietario_eliminar' propietario.id %}" method="post" style="display:inline;" onsubmit="return confirm('¿Estás seguro que deseas eliminar este propietario?');">
+              {% csrf_token %}
+              <button type="submit" class="btn-eliminar">🗑️</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No hay propietarios registrados.</p>
+  {% endif %}
+
+  <!-- Enlace final -->
+  <p><a href="{% url 'interfaz:inicio' %}">Volver al inicio</a></p>
+</div>
+
+{% endblock %}
+

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Listado de Mascotas{% endblock %}
+{% block content %}
+<h2>Mascotas registradas</h2>
+
+<div class="tabla-container">
+  <a href="{% url 'interfaz:mascota_create' %}">Registrar nueva mascota</a>
+
+  {% if mascotas %}
+    <table class="tabla-estilo">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Especie</th>
+          <th>Edad</th>
+          <th>Propietario</th>
+          <th>Diagnostico</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for mascota in mascotas %}
+          <tr>
+            <td>{{ mascota.nombre }}</td>
+            <td>{{ mascota.especie }}</td>
+            <td>{{ mascota.edad }} años</td>
+            <td>{{ mascota.propietario.nombre }}</td>
+            <td>
+              <a href="{% url 'interfaz:mascota_editar' mascota.id %}" class="btn-editar">✏️</a>
+              <form action="{% url 'interfaz:mascota_eliminar' mascota.id %}" method="post" style="display:inline;" onsubmit="return confirm('¿Estás seguro que deseas eliminar esta mascota?');">
+                  {% csrf_token %}
+                  <button type="submit" class="btn-eliminar">🗑️</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No hay mascotas registradas.</p>
+  {% endif %}
+
+  <p><a href="{% url 'interfaz:inicio' %}">Volver al inicio</a></p>
+</div>
+{% endblock %}
+

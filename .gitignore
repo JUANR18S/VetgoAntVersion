@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+
+# Entorno virtual
+env/
+
+# Configuraciones locales de VS Code
+.vscode/
+
+# Archivos de log
+*.log
+
+# Archivos de datos
+data/
+*.json
+*.db
